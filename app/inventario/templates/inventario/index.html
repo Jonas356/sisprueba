@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-dark">Catálogo e Inventario de Cocina</h4>
+        <p class="text-muted small mb-0">Control de stock en tiempo real y estados operativos de almacén</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('inventario.create_categoria') }}" class="btn btn-light text-secondary fw-semibold px-3" style="border-radius: 10px; border: 1px solid #e2e8f0;">
+            <i class="bi bi-tags-fill me-1" style="color: var(--cleo-primary);"></i> + Nueva Categoría
+        </a>
+        <a href="{{ url_for('inventario.create') }}" class="btn btn-cleo-outline">+ Registrar Producto</a>
+    </div>
+</div>
+
+<div class="cleo-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" style="font-size: 0.92rem;">
+            <thead style="background-color: #fafbfc; border-bottom: 1px solid #edf2f7;">
+                <tr>
+                    <th class="ps-4 py-3 text-muted fw-semibold" style="font-size: 0.8rem; text-transform: uppercase;">ID</th>
+                    <th class="py-3 text-muted fw-semibold" style="font-size: 0.8rem; text-transform: uppercase;">Nombre</th>
+                    <th class="py-3 text-muted fw-semibold" style="font-size: 0.8rem; text-transform: uppercase;">Categoría</th>
+                    <th class="py-3 text-muted fw-semibold" style="font-size: 0.8rem; text-transform: uppercase;">Precio (Bs.)</th>
+                    <th class="py-3 text-muted fw-semibold" style="font-size: 0.8rem; text-transform: uppercase;">Stock Actual</th>
+                    <th class="py-3 text-muted fw-semibold" style="font-size: 0.8rem; text-transform: uppercase;">Estado</th>
+                    <th class="pe-4 py-3 text-end text-muted fw-semibold" style="font-size: 0.8rem; text-transform: uppercase;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prod in productos %}
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td class="ps-4 text-muted">#{{ prod.id }}</td>
+                    <td>
+                        <span class="fw-semibold text-dark">{{ prod.nombre }}</span>
+                    </td>
+                    <td>
+                        <span class="badge bg-light text-secondary px-2.5 py-2 fw-medium" style="border-radius: 6px; border: 1px solid #e2e8f0;">
+                            {{ prod.categoria_rel.nombre }}
+                        </span>
+                    </td>
+                    <td class="fw-medium text-dark">{{ prod.precio }}</td>
+                    <td>
+                        {% if prod.stock <= 4 %}
+                            <span class="badge bg-danger-subtle text-danger px-2.5 py-2 fw-semibold" style="border-radius: 6px; font-size: 0.85rem;">
+                                {{ prod.stock }} u.
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success-subtle text-success px-2.5 py-2 fw-semibold" style="border-radius: 6px; font-size: 0.85rem;">
+                                {{ prod.stock }} u.
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if prod.stock <= 4 %}
+                            <span class="text-danger fw-semibold small d-inline-flex align-items-center gap-1">
+                                <i class="bi bi-exclamation-triangle-fill"></i> Stock Crítico
+                            </span>
+                        {% else %}
+                            <span class="text-success fw-medium small d-inline-flex align-items-center gap-1">
+                                <i class="bi bi-check-circle-fill"></i> Disponible
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="pe-4 text-end">
+                        <a href="{{ url_for('inventario.edit', id=prod.id) }}" class="btn btn-sm btn-light text-dark fw-medium px-3" style="border-radius: 8px; font-size: 0.85rem; border: 1px solid #e2e8f0;">
+                            <i class="bi bi-sliders me-1" style="color: var(--cleo-primary);"></i> Gestionar
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-5">
+                        <i class="bi bi-box-seam display-6 opacity-25 d-block mb-2"></i>
+                        No hay electrodomésticos registrados en la base de datos.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
